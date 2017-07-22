@@ -1,7 +1,7 @@
 ## Structure and operations
 A stack is a linear list for which all insertions and deletions (and accesses) are made at one end of the list. 
 
-We _push_ item onto top of a stack, or _pop_ item off. 
+We _push_ item onto top of a stack, or _pop_ item off. Also we can access _top_ element without removing it from stack.
 
 Stack features the so called last-in-first-out ("LIFO") behaviour. This is demonstrated by the following snapshot.
 
