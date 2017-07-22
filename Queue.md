@@ -21,7 +21,7 @@ Queues feature the so called first-in-first-out "FIFO" behaviour. This is demons
     }
 
 ## Bounded and unbounded queues
-Queues come in tow varieties: bounded and unbounded. Bounded queues have limited capacity (an int), unbounded have no upper limit.
+Queues come in two varieties: bounded and unbounded. Bounded queues have limited capacity (an int), unbounded have no upper limit.
 
     @Test
     public void testBoundedQueue() {
