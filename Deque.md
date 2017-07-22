@@ -33,3 +33,15 @@ Deques come in two varieties: bounded and unbounded. A bounded deque has limited
             }
             Assert.assertTrue(deque.isFull());
         }
+
+## Deque underflow and overflow
+Attempting to deque from left or right end of empty queue results in underflow. Attempting to enqueue into left or right end of full deque (in case of bounded deque) results in overflow.
+
+    @Test (expected = UnderflowException.class)
+    public void testDequeUnderflow1() {
+        Deque deque1 = factory.newDeque();
+        Assert.assertTrue(deque1.isEmpty());
+
+        deque1.dequeLeft();
+    }
+    // todo deque right + 2 cases for bounded deques
