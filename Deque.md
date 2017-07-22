@@ -19,3 +19,17 @@ When referring to deques we speak of the left and the right ends.
         Assert.assertEquals(2, deque.dequeuRight())
         Assert.assertTrue(deque.isEmpty());
     }
+
+## Bounded and unbounded deques
+Deques come in two varieties: bounded and unbounded. A bounded deque has limited capacity, while unbounded has no upper limit.
+
+        @Test
+        public void testBoundedDeque() {
+            Deque deque = factory.newDeque(10);
+            Assert.assertTrue(deque.isEmpty());
+   
+            for (int i = 0; i < 10; i++) {
+                deque.enqueueLeft(i);
+            }
+            Assert.assertTrue(deque.isFull());
+        }
