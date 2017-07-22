@@ -19,4 +19,18 @@ Queues feature the so called first-in-first-out "FIFO" behaviour. This is demons
         Assert.assertEquals(3, queue.dequeue())
         Assert.assertTrue(queue.isEmpty)
     }
+
+## Bounded and unbounded queues
+Queues come in tow varieties: bounded and unbounded. Bounded queues have limited capacity (an int), unbounded have no upper limit.
+
+    @Test
+    public void testBoundedQueue() {
+        Queue queue = factory.newQueue(10);
+        Assert.assertTrue(queue.isEmpty);
+
+        for (int i = 0; i < 10; i++) {
+            queue.enqueue(i);
+        }
+        Assert.assertTrue(queue.isFull());
+    }
    
