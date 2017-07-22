@@ -37,10 +37,31 @@ Queues come in tow varieties: bounded and unbounded. Bounded queues have limited
 ## Queue underflow and overflow
 Attempting to dequeue from empty queue results in underflow. Attempting to enqueue to full queue (bounded variety) results in queue overflow.
 
-    @Test(expected = UnderflowException.class)
+    @Test (expected = UnderflowException.class)
     public void testQueueUnderflow1() {
-        Queue queue = factory.newQueue();
-        Assert.assertTrue(queue.isEmpty);
+        Queue queue1 = factory.newQueue();
+        Assert.assertTrue(queue1.isEmpty);
 
-        queue.dequeue();
+        queue1.dequeue();
+    }
+
+    @Test (expected = UnderflowException.class)
+    public void testQueueUnderflow2() {
+        Queue queue2 = factory.newQueue(10);
+        Assert.assertTrue(queue2.isEmpty);
+
+        queue2.dequeue();
+    }
+
+    @Test (expected = OverflowException.class)
+    public void testQueueOverflow() {
+        Queue queue3 = factory.newQueue(10);
+        Assert.assertTrue(queue3.isEmpty());
+
+        for (int i = 0; i < 10; i++) {
+            queue3.enqueue(i);
+        }
+        Assert.assertTrue(queue3.isFull());
+
+        queue3.enqueue(10);
     }
