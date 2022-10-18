@@ -83,14 +83,14 @@ int computeMaxSequence(int[] a) {
                 max = count + prev_count;
             }
 
-            state = state.A;
+            state = State.A;
 
-        // a[i] == 0 from here
+            // a[i] == 0 from here
         } else if (state == State.A) {  // ..10
             prev_count = count;
             count = 0;
-            state = state.B;
-        } else if (state = State.B) {   // ..00
+            state = State.B;
+        } else if (state == State.B) {   // ..00
             prev_count = 0;
             state = State.C;
         }
